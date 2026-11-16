@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Library: fix(deps) commits from Go module updates cut a patch release, CI-only updates (chore) do not. The go directive is a minimum for users and is never raised by Renovate",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests"],
+  "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "reviewers": ["EpicStep"],
+  "semanticCommits": "enabled",
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Supply-chain cooldown for images too. Docker Hub loses release dates for repos with >1000 tags (renovatebot/renovate#46925) and gcr.io reports none, so undated image updates pass through instead of being blocked forever",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Image patch releases and rebuilds: one grouped update per week",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "groupName": "image patches",
+      "schedule": ["* 0-5 * * 1"]
+    },
+    {
+      "description": "A released action version must never change its commit: ignore digest-only updates (a moved tag is a red flag)",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}
