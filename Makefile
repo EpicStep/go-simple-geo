@@ -1,4 +1,6 @@
+# renovate: datasource=github-releases depName=golangci/golangci-lint extractVersion=^v(?<version>.+)$
 GOLANGCI_LINT_VERSION = 1.64.5
+# renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
 ACTIONLINT_VERSION = 1.7.7
 
 test:
