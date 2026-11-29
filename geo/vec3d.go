@@ -11,7 +11,9 @@ type Vec3d struct {
 
 // SquareDistance return a square of the distance between two vectors.
 func (vec *Vec3d) SquareDistance(v *Vec3d) float64 {
-	return math.Pow(vec.X-v.X, 2) + math.Pow(vec.Y-v.Y, 2) + math.Pow(vec.Z-v.Z, 2)
+	dx, dy, dz := vec.X-v.X, vec.Y-v.Y, vec.Z-v.Z
+
+	return dx*dx + dy*dy + dz*dz
 }
 
 // ToVec3d return Vec3d from Coordinates.

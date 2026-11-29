@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Library: fix(deps) commits from Go module updates cut a patch release, CI-only updates (chore) do not. The go directive is a minimum for users and is never raised by Renovate",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests", "customManagers:makefileVersions"],
   "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
   "automerge": true,
   "automergeType": "pr",
@@ -26,6 +26,11 @@
       "matchUpdateTypes": ["patch", "digest"],
       "groupName": "image patches",
       "schedule": ["* 0-5 * * 1"]
+    },
+    {
+      "description": "golangci-lint, its action and the Makefile pin move together: each action major supports only certain golangci-lint majors",
+      "matchDepNames": ["golangci/golangci-lint", "golangci/golangci-lint-action"],
+      "groupName": "golangci-lint"
     },
     {
       "description": "A released action version must never change its commit: ignore digest-only updates (a moved tag is a red flag)",
