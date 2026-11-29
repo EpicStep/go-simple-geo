@@ -28,6 +28,11 @@
       "schedule": ["* 0-5 * * 1"]
     },
     {
+      "description": "golangci-lint, its action and the Makefile pin move together: each action major supports only certain golangci-lint majors",
+      "matchDepNames": ["golangci/golangci-lint", "golangci/golangci-lint-action"],
+      "groupName": "golangci-lint"
+    },
+    {
       "description": "A released action version must never change its commit: ignore digest-only updates (a moved tag is a red flag)",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["digest"],
