@@ -1,7 +1,7 @@
 # renovate: datasource=github-releases depName=golangci/golangci-lint extractVersion=^v(?<version>.+)$
 GOLANGCI_LINT_VERSION = 2.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
-ACTIONLINT_VERSION = 1.7.7
+ACTIONLINT_VERSION = 1.7.12
 
 test:
 	go test --timeout 10m -race ./...
