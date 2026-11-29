@@ -16,6 +16,11 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
+      "description": "Pinning the version already in use to its digest brings in no new code, so there is nothing to wait for. Without this, pins without a release date keep renovate/stability-days pending forever",
+      "matchUpdateTypes": ["pin", "pinDigest"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Image patch releases and rebuilds: one grouped update per week",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["patch", "digest"],
