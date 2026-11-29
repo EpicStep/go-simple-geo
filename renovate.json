@@ -28,6 +28,13 @@
       "schedule": ["* 0-5 * * 1"]
     },
     {
+      "description": "CI tooling (GitHub Actions, linters in the Makefile): batch minor and patch updates into one weekly PR instead of one per action",
+      "matchManagers": ["github-actions", "custom.regex"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "CI tooling",
+      "schedule": ["* 0-5 * * 1"]
+    },
+    {
       "description": "golangci-lint, its action and the Makefile pin move together: each action major supports only certain golangci-lint majors",
       "matchDepNames": ["golangci/golangci-lint", "golangci/golangci-lint-action"],
       "groupName": "golangci-lint"
